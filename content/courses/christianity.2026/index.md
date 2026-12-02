@@ -240,7 +240,10 @@ Bring a bluebook to class.
 ### Thu., Dec. 3: Whose religion is Christianity?
 
 - Holland, ch. 21.
-- **In class: Short writing about positioning oneself in global systems.**
+
+### Fri., Dec. 11: Final short writing due
+
+- **[Short writing about positioning oneself in global systems](https://canvas.gmu.edu/courses/88111/assignments/2078540), due on Canvas.**
 
 ### Final exam: Tuesday, Dec. 15, 10:30am--1:15pm
 

@@ -601,6 +601,11 @@ sup.footnote-ref {
   margin: 0;
   font-size: 1rem;
 }
+/* A title that takes focus when its dialog opens (tabindex="-1" autofocus)
+   only parks focus there; it is not a control, so it gets no focus ring. */
+.site-dialog-title:focus {
+  outline: none;
+}
 .site-dialog-body {
   padding: 1rem;
   /* Let a long URL (the permalinks in the suggested citation) break at any

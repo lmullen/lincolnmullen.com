@@ -5,6 +5,7 @@ credits: 3
 department: Department of History and Art History
 instructor: Lincoln Mullen
 instructorurl: 'https://lincolnmullen.com'
+email: lmullen@gmu.edu
 meets: 'Mondays, 7:20--10:00pm'
 office: Research Hall 484
 officehours: By appointment

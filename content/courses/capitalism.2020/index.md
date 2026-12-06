@@ -3,7 +3,7 @@ coursenum: 'HIST 615-DL7'
 courseurl: 'https://historyarthistory.gmu.edu/courses/hist615/course_sections/52511'
 credits: 3
 department: Department of History and Art History
-email: 'lmullen\@gmu.edu'
+email: lmullen@gmu.edu
 instructor: Lincoln Mullen
 instructorurl: 'https://lincolnmullen.com'
 meets: 'Mondays, 7:20pm to 10:00pm'

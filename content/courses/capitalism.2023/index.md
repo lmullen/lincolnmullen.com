@@ -3,7 +3,7 @@ coursenum: "HIST 663-002"
 courseurl: "https://historyarthistory.gmu.edu/courses/hist663/course_sections/87303"
 credits: 3
 department: Department of History and Art History
-email: 'lmullen\@gmu.edu'
+email: lmullen@gmu.edu
 instructor: Lincoln Mullen
 instructorurl: "https://lincolnmullen.com"
 meets: "Mondays, 7:20pm to 10:00pm"

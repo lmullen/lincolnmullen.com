@@ -47,7 +47,7 @@
         <p class="rlbl">Instructor</p>
         {{- /* A link to this site stays relative, so it works on a preview. */}}
         <span class="rv d-block">{{ with $p.Params.instructorurl }}<a href="{{ replaceRE `^https?://lincolnmullen\.com/?` `/` . }}">{{ $p.Params.instructor }}</a>{{ else }}{{ . }}{{ end }}</span>
-        <span class="rv d-block"><a href="mailto:lmullen@gmu.edu">lmullen@gmu.edu</a></span>
+        {{ with $p.Params.email }}<span class="rv d-block"><a href="mailto:{{ . }}">{{ . }}</a></span>{{ end }}
         {{ with $p.Params.office }}<span class="rv d-block">{{ . }}</span>{{ end }}
       </div>
       {{ end }}

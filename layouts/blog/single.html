@@ -37,33 +37,30 @@
 </div>
 
 {{ with .Title }}
-<div class="modal fade" id="citeModal" tabindex="-1" role="dialog" aria-labelledby="citeModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-
-      <header class="modal-header">
-        <span class="modal-title h5" id="citeModalLabel">Suggested citation</span>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </header>
-      <div class="modal-body">
-        <div class="mb-4">
-          <p class="smallcaps-header mb-1">Footnote</p>
-          <p id="cite-footnote" class="mb-1">Lincoln Mullen, &ldquo;{{ $.RenderString (dict "display" "inline") . }},&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}, <span class="font-monospace">{{ $.Permalink }}</span>.</p>
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-footnote">
-            <i class="bi bi-clipboard"></i> Copy
-          </button>
-        </div>
-        <div>
-          <p class="smallcaps-header mb-1">Bibliography</p>
-          <p id="cite-bibliography" class="mb-1">Mullen, Lincoln. &ldquo;{{ $.RenderString (dict "display" "inline") . }}.&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}. <span class="font-monospace">{{ $.Permalink }}</span>.</p>
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-bibliography">
-            <i class="bi bi-clipboard"></i> Copy
-          </button>
-        </div>
-      </div>
+{{/* Opened by the "Suggested citation" button in post-sidebar.html. A native
+     <dialog>, styled as .site-dialog in custom.scss. */}}
+<dialog id="cite-dialog" class="site-dialog" aria-labelledby="cite-dialog-title" closedby="any">
+  <header class="site-dialog-header">
+    <h1 class="site-dialog-title" id="cite-dialog-title">Suggested citation</h1>
+    <button type="button" class="btn-close" command="close" commandfor="cite-dialog" aria-label="Close"></button>
+  </header>
+  <div class="site-dialog-body">
+    <div class="mb-4">
+      <p class="smallcaps-header mb-1">Footnote</p>
+      <p id="cite-footnote" class="mb-1">Lincoln Mullen, &ldquo;{{ $.RenderString (dict "display" "inline") . }},&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}, <span class="font-monospace">{{ $.Permalink }}</span>.</p>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-footnote" autofocus>
+        <i class="bi bi-clipboard"></i> Copy
+      </button>
+    </div>
+    <div>
+      <p class="smallcaps-header mb-1">Bibliography</p>
+      <p id="cite-bibliography" class="mb-1">Mullen, Lincoln. &ldquo;{{ $.RenderString (dict "display" "inline") . }}.&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}. <span class="font-monospace">{{ $.Permalink }}</span>.</p>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-bibliography">
+        <i class="bi bi-clipboard"></i> Copy
+      </button>
     </div>
   </div>
-</div>
+</dialog>
 {{ end }}
 
 {{ end }}

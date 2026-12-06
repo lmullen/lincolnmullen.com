@@ -1429,6 +1429,8 @@ figcaption.figcap a:hover {
    =================================================================== */
 .syllabus-layout {
   grid-template-areas: "head rail" "body rail";
+  /* A syllabus opens with a heading, not a paragraph as a post does, so the
+     title needs more room beneath it than its own margin gives. */
   row-gap: 1.3rem;
 }
 .syl-head {
@@ -1455,10 +1457,11 @@ figcaption.figcap a:hover {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem; /* the links are spaced as in .bs-nav */
 }
 .syl-toc a {
   @include serif-ui-link;
+  display: block;
 }
 .syl-toc a:hover {
   color: var(--orange-text);
@@ -1467,13 +1470,14 @@ figcaption.figcap a:hover {
   .syllabus-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "head" "rail" "body";
+    row-gap: 0;
   }
   /* Between the title and the syllabus: ruled above and below, the details
      side by side where there is room, the contents on a line. */
   .blog-layout .syl-rail {
     position: static;
     max-height: none;
-    margin-top: 0;
+    margin: 0.5rem 0 1.5rem;
     border-left: none;
     border-top: 1px solid var(--rule2);
     border-bottom: 1px solid var(--rule2);
@@ -1492,7 +1496,7 @@ figcaption.figcap a:hover {
 
 /* Shown only in print */
 .syl-print {
-  font: 400 var(--prose-sm)/1.45 "Source Serif 4", "Source Serif 4 Fallback", serif;
+  font: 400 var(--prose-sm)/1.4 "Source Serif 4", "Source Serif 4 Fallback", serif;
   color: var(--sec);
   margin: 0 0 1.5rem;
 }

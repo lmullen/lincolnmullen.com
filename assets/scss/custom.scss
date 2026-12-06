@@ -603,6 +603,9 @@ sup.footnote-ref {
 }
 .site-dialog-body {
   padding: 1rem;
+  /* Let a long URL (the permalinks in the suggested citation) break at any
+     character rather than run past the dialog's edge. */
+  overflow-wrap: anywhere;
 }
 
 /* ============================================================

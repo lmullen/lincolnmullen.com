@@ -48,7 +48,7 @@ The script refuses to run unless `hugo` is the version pinned in `.mise.toml`, `
 
 The script is for my own use. For any work on a post (creating it, turning a draft or an Obsidian note into one, reviewing, tagging, or adding social media text), follow the `new-post` skill (`.claude/skills/new-post/SKILL.md`), which does not run the script. A post always reaches the site through a pull request; never commit or push a post to `main`.
 
-For courses, manually create `content/courses/[course-code].[year]/index.md` using the archetype at `archetypes/courses.md`.
+For courses, manually create `content/courses/[course-code].[year]/index.md` using the archetype at `archetypes/courses.md`. Then add the syllabus to `data/courses.yaml`, which lists what the Teaching page (`/courses/`) shows: under its course in `courses`, or in `other` for a course taught once. The comment at the top of that file describes the fields.
 
 ## Additional Directories (Docker Sandbox Only)
 

@@ -1421,68 +1421,34 @@ figcaption.figcap a:hover {
 }
 
 /* ===================================================================
-   Teaching: a syllabus (layouts/courses/single.html). The post layout:
-   the syllabus at the reading measure beside the rail. The term is an
-   eyebrow over the title; the course details are a key/value list in the
-   rows-and-hairlines voice of the scholarship link rows; the rail holds
-   Teaching, the other semesters, and the ## contents.
+   Teaching: a syllabus (layouts/courses/single.html). The post layout,
+   with the title in its own row so that the rail can sit between the
+   title and the syllabus on narrow screens and in print. The rail is
+   the post rail: the course details in its labeled blocks (.rb), then
+   the ## contents.
    =================================================================== */
-.syl-term {
-  @include mono-label(var(--label-md), 0.2em);
-  color: var(--orange-text);
-  margin: 0 0 0.7rem;
+.syllabus-layout {
+  grid-template-areas: "head rail" "body rail";
+  row-gap: 1.3rem;
 }
 .syl-head {
-  margin-bottom: 2.6rem;
+  grid-area: head;
 }
-.syl-facts {
-  max-width: var(--measure);
-  margin: 1.6rem 0 0;
+.syl-head .ey {
+  margin: 0 0 0.7rem;
 }
-.syl-facts > div {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 1.3rem;
-  align-items: baseline;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--rule2);
+.syllabus {
+  grid-area: body;
+  min-width: 0;
 }
-.syl-facts > div:first-child {
-  border-top: 1px solid var(--rule);
-}
-.syl-facts dt {
-  @include mono-label(var(--label-xs), 0.1em, 600, 1.3);
-  color: var(--mut);
-}
-.syl-facts dd {
-  margin: 0;
-  font: 400 var(--prose-sm)/1.45 "Source Serif 4", "Source Serif 4 Fallback", serif;
-  color: var(--body);
-}
-.syl-facts a {
-  color: var(--navy);
-  @include reading-underline;
-}
-.syl-facts a:hover {
-  color: var(--orange-text);
-  text-decoration-color: var(--orange-text);
-}
-@media (max-width: $bp-phone) {
-  .syl-facts > div {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-}
-
-/* The rail stays in view while the syllabus scrolls; it is short, since the
-   contents list only the ## sections. */
+/* The rail stays in view while the syllabus scrolls. */
 .syl-rail {
+  grid-area: rail;
   position: sticky;
   top: 1.5rem;
   max-height: calc(100vh - 3rem);
   overflow-y: auto;
 }
-.syl-terms,
 .syl-toc ul {
   list-style: none;
   margin: 0;
@@ -1491,42 +1457,44 @@ figcaption.figcap a:hover {
   flex-direction: column;
   gap: 0.5rem;
 }
-.syl-terms a,
 .syl-toc a {
   @include serif-ui-link;
 }
-.syl-terms a:hover,
 .syl-toc a:hover {
   color: var(--orange-text);
 }
-.syl-terms .on {
-  font: 400 var(--prose-sm)/1.3 "Source Serif 4", "Source Serif 4 Fallback", serif;
-  color: var(--orange-text);
-} /* the semester you are on */
-@media (max-width: $bp-sidebar) {
-  .syl-rail {
+@media print, (max-width: $bp-sidebar) {
+  .syllabus-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "rail" "body";
+  }
+  /* Between the title and the syllabus: ruled above and below, the details
+     side by side where there is room, the contents on a line. */
+  .blog-layout .syl-rail {
     position: static;
     max-height: none;
+    margin-top: 0;
+    border-left: none;
+    border-top: 1px solid var(--rule2);
+    border-bottom: 1px solid var(--rule2);
+    padding: 1.5rem 0 0;
   }
-  /* below the syllabus, the contents would only point back up */
-  .syl-toc {
-    display: none;
+  .syl-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    column-gap: 2rem;
+  }
+  .syl-toc ul {
+    flex-flow: row wrap;
+    gap: 0.35rem 1.3rem;
   }
 }
 
-/* Shown only in print, in place of the rail */
+/* Shown only in print */
 .syl-print {
   font: 400 var(--prose-sm)/1.45 "Source Serif 4", "Source Serif 4 Fallback", serif;
   color: var(--sec);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 0.6rem 0;
   margin: 0 0 1.5rem;
-}
-@media print {
-  .syllabus-layout {
-    display: block;
-  }
 }
 
 /* ===================================================================

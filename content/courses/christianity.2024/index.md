@@ -4,7 +4,7 @@ semester: Fall
 year: 2024
 department: Department of History and Art History
 university: George Mason University
-coursenum: HIST 384 and RELI 384
+coursenum: HIST/RELI 384
 courseurl: https://historyarthistory.gmu.edu/courses/hist384
 credits: 3
 meets: Tuesdays and Thursdays, 10:30am to 11:45am

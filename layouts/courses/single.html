@@ -4,79 +4,76 @@
 
 {{ define "main" }}
 {{- /* A syllabus, laid out like a blog post: the content at the reading measure
-       beside a rail. The course details sit at the top of the content, where a
-       student looks first; the rail holds the way back to Teaching, the other
-       semesters of the course, and the contents (## sections only). */ -}}
+       beside a rail. The rail carries the course details as labeled blocks, as
+       a post's rail carries its metadata, and then the contents (## sections
+       only). On narrow screens and in print the rail sits between the title
+       and the syllabus, which is also its place in the source. Syllabi vary in
+       their front matter, so each block, and each line in it, renders only
+       when its field is set. */ -}}
 {{ $p := . }}
 <div class="blog-layout syllabus-layout">
-  <article class="syllabus" id="entry-{{ urlize .Title }}">
+  <header class="syl-head">
+    <p class="ey">{{ .Params.semester }} {{ .Params.year }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
 
-    <p class="syl-print d-none d-print-block">
-      This syllabus comes from {{ .Permalink }}. Only the online version is authoritative, and it may be updated as necessary.
-    </p>
-
-    <header class="syl-head">
-      <p class="syl-term">{{ .Params.semester }} {{ .Params.year }}</p>
-      <h1 class="page-title">{{ .Title }}</h1>
-
-      <dl class="syl-facts">
-        <div>
-          <dt>Course</dt>
-          <dd>{{ with .Params.courseurl }}<a href="{{ . }}">{{ $p.Params.coursenum }}</a>{{ else }}{{ .Params.coursenum }}{{ end }}, {{ .Params.credits }} credits. {{ .Params.department }}, {{ .Params.university }}.</dd>
-        </div>
-        <div>
-          <dt>Meets</dt>
-          <dd>{{ .Params.meets | markdownify }}, {{ .Params.room | markdownify }}.</dd>
-        </div>
-        <div>
-          <dt>Instructor</dt>
-          <dd><a href="{{ .Params.instructorurl }}">{{ .Params.instructor }}</a>, <a href="mailto:lmullen@gmu.edu">lmullen@gmu.edu</a>. {{ .Params.office }}.</dd>
-        </div>
-        <div>
-          <dt>Office hours</dt>
-          <dd>{{ .Params.officehours | strings.FirstUpper | markdownify }}. <a href="/page/office-hours/">Book an appointment</a>.</dd>
-        </div>
-      </dl>
-    </header>
-
-    <div class="reading bodyprose">
-      {{ .Content }}
-    </div>
-  </article>
-
-  <aside class="rail syl-rail d-print-none">
-    <div class="blog-name">
-      <a class="lbl" href="/courses/">Teaching</a>
-      <p class="desc">Syllabi for all of my courses.</p>
-    </div>
-
-    {{- /* Other semesters of this course: the syllabi with the same title, newest
-           first. Course pages have no date, so sort on year and term. */ -}}
-    {{ $order := dict "Spring" 1 "Summer" 2 "Fall" 3 }}
-    {{ $others := slice }}
-    {{ range where (where site.RegularPages "Section" "courses") "Title" .Title }}
-    {{ $others = $others | append (dict "page" . "key" (add (mul (int .Params.year) 10) (index $order .Params.semester | default 0))) }}
-    {{ end }}
-    {{ if gt (len $others) 1 }}
-    <div class="rb">
-      <p class="rlbl">Semesters</p>
-      <ul class="syl-terms">
-        {{ range sort $others "key" "desc" }}
-        {{ with .page }}
-        {{ $term := printf "%s %v" .Params.semester .Params.year }}
-        <li>{{ if eq .Permalink $p.Permalink }}<span class="on" aria-current="page">{{ $term }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ $term }}</a>{{ end }}</li>
+  <aside class="rail syl-rail" aria-label="Course details and contents">
+    <div class="syl-facts">
+      {{ if or .Params.coursenum .Params.department .Params.university }}
+      <div class="rb">
+        <p class="rlbl">Course</p>
+        {{ with .Params.coursenum }}
+        <span class="rv d-block">
+          {{- with $p.Params.courseurl }}<a href="{{ . }}">{{ $p.Params.coursenum }}</a>{{ else }}{{ . }}{{ end }}
+          {{- with $p.Params.credits }}, {{ . }} credits{{ end -}}
+        </span>
         {{ end }}
+        {{ with delimit (slice .Params.department .Params.university | complement (slice nil "")) ", " }}
+        <span class="rv d-block">{{ . }}</span>
         {{ end }}
-      </ul>
+      </div>
+      {{ end }}
+
+      {{ if or .Params.meets .Params.room }}
+      <div class="rb">
+        <p class="rlbl">Meets</p>
+        {{ with .Params.meets }}<span class="rv d-block">{{ . | markdownify }}</span>{{ end }}
+        {{ with .Params.room }}<span class="rv d-block">{{ . | markdownify }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.instructor }}
+      <div class="rb">
+        <p class="rlbl">Instructor</p>
+        {{- /* A link to this site stays relative, so it works on a preview. */}}
+        <span class="rv d-block">{{ with $p.Params.instructorurl }}<a href="{{ replaceRE `^https?://lincolnmullen\.com/?` `/` . }}">{{ $p.Params.instructor }}</a>{{ else }}{{ . }}{{ end }}</span>
+        <span class="rv d-block"><a href="mailto:lmullen@gmu.edu">lmullen@gmu.edu</a></span>
+        {{ with $p.Params.office }}<span class="rv d-block">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      <div class="rb">
+        <p class="rlbl">Office hours</p>
+        <span class="rv d-block"><a href="/page/office-hours/">Book an appointment</a></span>
+      </div>
     </div>
-    {{ end }}
 
     {{ with .Fragments.ToHTML 2 2 false }}
-    <div class="rb syl-toc">
+    <div class="rb syl-toc d-print-none">
       <p class="rlbl" id="syl-toc-label">Contents</p>
       {{ replace . `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="syl-toc-label">` | safeHTML }}
     </div>
     {{ end }}
   </aside>
+
+  <article class="syllabus" id="entry-{{ urlize .Title }}">
+    <p class="syl-print d-none d-print-block">
+      This syllabus comes from {{ .Permalink }}. Only the online version is authoritative, and it may be updated as necessary.
+    </p>
+
+    <div class="reading bodyprose">
+      {{ .Content }}
+    </div>
+  </article>
 </div>
 {{ end }}

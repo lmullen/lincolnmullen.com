@@ -24,8 +24,7 @@ courses:
     title: Computational History
     summary: >-
       Students learn to use computational methods to create historical
-      interpretations, taught primarily with programming languages for data
-      analysis. They gather, manipulate, analyze, and visualize historical
+      interpretations and arguments.They gather, manipulate, analyze, and visualize historical
       datasets, with special attention to geospatial and network data. Each
       student then writes a research paper using a dataset from their own
       historical field.
@@ -38,7 +37,7 @@ courses:
       - term: Spring 2017
         url: https://files.lincolnmullen.com/syllabi/clio2.2017.pdf
       - term: Spring 2016
-        url: https://files.lincolnmullen.com/syllabi/data-dh.2016.pdf
+        url: 
       - term: Fall 2014
         url: https://files.lincolnmullen.com/syllabi/clio3.2014.pdf
 
@@ -76,8 +75,7 @@ courses:
     title: Global History of Christianity
     summary: >-
       A comparative survey of the many forms Christianity has taken around the
-      world over two thousand years, from its ancient Jewish, Greek, and Roman
-      contexts to the present. Students study how Christianity adapted to local
+      world over two thousand years, from its origins to the present. Students study how Christianity adapted to local
       cultures, how its sacred texts were translated and used, and how it
       related to politics, missions, empire, migration, and trade.
     syllabi:

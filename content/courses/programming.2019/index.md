@@ -11,7 +11,7 @@ meets: Tuesdays, 1:00–3:00 pm
 room: Research Hall 402
 instructor: Lincoln Mullen
 instructorurl: https://lincolnmullen.com
-email: lincoln@lincolnmullen.com
+email: lmullen@gmu.edu
 office: Research Hall 457
 officehours: "by appointment"
 toc: true

@@ -3,7 +3,7 @@ coursenum: HIST 390-DL2
 courseurl: "https://historyarthistory.gmu.edu/courses/hist390/course_sections/58960"
 credits: 3
 department: Department of History and Art History
-email: lmullen\@gmu.edu
+email: lmullen@gmu.edu
 instructor: Lincoln Mullen
 instructorurl: "https://lincolnmullen.com"
 meets: "Tuesdays and Thursdays, 1:30pm to 2:45pm"

@@ -1,10 +1,11 @@
 ---
 coursenum: 'HIST 697-001'
-courseurl: 'https://historyarthistory.gmu.edu/courses/hist697/course\_sections/46187'
+courseurl: 'https://historyarthistory.gmu.edu/courses/hist697/course_sections/46187'
 credits: 3
 department: Department of History and Art History
 instructor: Lincoln Mullen
 instructorurl: 'https://lincolnmullen.com'
+email: lmullen@gmu.edu
 meets: 'Mondays, 7:20--10:00pm'
 office: Research Hall 484
 officehours: By appointment

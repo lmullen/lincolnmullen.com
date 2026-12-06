@@ -358,16 +358,73 @@ a {
   --bs-btn-color: #fff;
 }
 
-/* Teaching */
-#syllabus-list td {
-  padding-bottom: 0.75rem;
-  vertical-align: top;
+/* Teaching (layouts/courses/list.html). The page is the home stream's shape:
+   a centered column of the measure plus a gutter. A course hangs its number
+   in the gutter, where a post's date hangs, beside a title in the stream's
+   title size, a summary in body prose, and its syllabi as a labeled link row
+   (.lg-links). The courses taught once are an index like the post indexes
+   (.idx-title, .idx-desc), with the term, in the gutter, linking to the
+   syllabus as a date links to its post. */
+.teaching {
+  max-width: calc(var(--measure) + 8.5rem);
+  margin: 0 auto;
 }
-
-.semester {
-  text-align: right;
-  padding-right: 0.5rem;
-  white-space: nowrap;
+.sch-intro p {
+  margin: 0;
+}
+.course,
+.syl-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.course {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.shead + .course {
+  padding-top: 1rem;
+}
+.course:last-child {
+  border-bottom: none;
+}
+.course-num {
+  @include mono-label(var(--label-sm), 0.08em, 600, 1.5);
+  color: var(--mut);
+  margin: 0;
+}
+.course-title {
+  font: 600 1.85rem/1.15 "Source Serif 4", "Source Serif 4 Fallback", serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 0.7rem;
+}
+.course-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.course-title a:hover {
+  color: var(--navy);
+}
+.course-summary {
+  color: var(--body);
+  margin: 0;
+}
+.syl-row {
+  padding: 0.7rem 0;
+}
+.syl-term {
+  @include date-permalink;
+}
+/* The gutter folds away: the number or term moves above its entry */
+@media (max-width: $bp-stack) {
+  .course,
+  .syl-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-num {
+    margin-bottom: 0.5rem;
+  }
 }
 
 .syllabus h2,

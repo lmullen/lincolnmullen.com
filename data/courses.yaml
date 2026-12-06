@@ -1,0 +1,128 @@
+# The Teaching page (layouts/courses/list.html).
+#
+# `courses` are the courses taught more than once, in the order they appear on
+# the page. Each has a `number` ("HIST/RELI 334" when cross-listed), a `title`,
+# a `summary` of two or three sentences written for readers outside Mason
+# (the full description stays on each syllabus), and its `syllabi`.
+#
+# `other` are the syllabi for courses taught once. Each has a `detail`, the
+# line under its title: a course number or another label.
+#
+# A syllabus, in either list, is one of:
+#   - `page: christianity.2026`, a page bundle under content/courses/, whose
+#     term comes from the page's front matter. In `other`, so do its title and
+#     (with the section number removed) its `detail`, unless given here.
+#   - `term: Spring 2017` with a `url`, a syllabus hosted elsewhere. In
+#     `other` it needs a `title` too.
+#   - `term: Fall 2025` alone, a semester with no syllabus online.
+#
+# The page sorts syllabi newest first, so their order here does not matter.
+# A course's title links to its newest syllabus that is online.
+
+courses:
+  - number: HIST 697
+    title: Computational History
+    summary: >-
+      Students learn to use computational methods to create historical
+      interpretations and arguments. They gather, manipulate, analyze, and
+      visualize historical datasets, with special attention to geospatial and
+      network data. Each student then writes a research paper using a dataset
+      from their own historical field.
+    syllabi:
+      - page: data.2025
+      - page: data.2023
+      - page: data.2020
+      - page: clio2.2019
+      - page: clio2.2018
+      - term: Spring 2017
+        url: https://files.lincolnmullen.com/syllabi/clio2.2017.pdf
+      - term: Spring 2016
+        url: https://files.lincolnmullen.com/syllabi/data-dh.2016.pdf
+      - term: Fall 2014
+        url: https://files.lincolnmullen.com/syllabi/clio3.2014.pdf
+
+  - number: HIST 663
+    title: Capitalism and American Religion
+    summary: >-
+      This course takes up a perpetual historical puzzle: the relationship
+      between religion and capitalism in the United States. Students meet
+      people whose religion led them to interact with capitalism in unexpected
+      ways, from Puritans and Moravian missionaries to Prosperity Gospel
+      preachers. Readings include primary sources, works in American religious
+      history, and theorists of religion and capitalism.
+    syllabi:
+      - page: capitalism.2023
+      - page: capitalism.2020
+      - term: Spring 2015
+        url: https://files.lincolnmullen.com/syllabi/religion-capitalism.2015.pdf
+
+  - number: HIST/RELI 334
+    title: American Scriptures
+    summary: >-
+      Students analyze texts that Americans have treated as scripture. Some
+      present themselves as scripture, such as the Book of Mormon and a Shaker
+      text, the Holy Sacred and Divine Roll and Book. Others have become
+      canonical in American culture, such as the Declaration of Independence
+      and Martin Luther King Jr.’s “Letter from Birmingham Jail.”
+    syllabi:
+      - page: scriptures.2026
+      - page: scriptures.2024
+      - term: Fall 2019
+        url: https://files.lincolnmullen.com/syllabi/american-scriptures.fall2019.pdf
+      - page: scriptures.2018
+
+  - number: HIST/RELI 384
+    title: Global History of Christianity
+    summary: >-
+      A comparative survey of the many forms Christianity has taken around the
+      world over two thousand years, from its origins to the present. Students
+      study how Christianity adapted to local cultures, how its sacred texts
+      were translated and used, and how it related to politics, missions,
+      empire, migration, and trade.
+    syllabi:
+      - page: christianity.2026
+      - page: christianity.2024
+      - page: christianity.2023
+      - page: christianity.2021
+      - page: christianity.2019
+      - term: Spring 2017
+        url: https://files.lincolnmullen.com/syllabi/Global-History-Christianity.spring-2017.pdf
+
+  - number: HIST 390
+    title: The Digital Past
+    summary: >-
+      Students learn to do history with digital tools by working on a series of
+      projects about the period of Reconstruction. They research online, gather
+      and analyze data, make visualizations and maps, and publish their work on
+      the web.
+    syllabi:
+      - term: Fall 2025
+      - page: digital-past.2021
+      - term: Spring 2017
+        url: https://files.lincolnmullen.com/syllabi/digital-past.2017.pdf
+      - term: Spring 2015
+        url: https://files.lincolnmullen.com/syllabi/digital-past-2015.pdf
+
+other:
+  - page: clio1.2022
+  - page: programming.2019
+  - term: Fall 2016
+    title: Text Analysis for Historians
+    detail: Independent study
+    url: https://files.lincolnmullen.com/syllabi/text-analysis.2016.pdf
+  - term: Summer 2016
+    title: R, Interactive Graphics, and Data Visualization
+    detail: Digital Humanities Summer Institute
+    url: https://files.lincolnmullen.com/syllabi/Heppler_Mullen-DHSI.pdf
+  - term: Fall 2014
+    title: Church and State in America
+    detail: HIST 389
+    url: https://files.lincolnmullen.com/syllabi/church-state.2014.pdf
+  - term: Spring 2014
+    title: Mapping Boston’s Religions
+    detail: HIST 144a, Brandeis University
+    url: https://files.lincolnmullen.com/syllabi/religion-19c-dh.pdf
+  - term: Fall 2012
+    title: Religious Pluralism and the American State
+    detail: UWS 1a, Brandeis University
+    url: https://files.lincolnmullen.com/syllabi/religious-pluralism.syllabus.2012-fall.pdf

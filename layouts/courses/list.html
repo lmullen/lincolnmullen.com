@@ -1,7 +1,66 @@
 {{ define "main" }}
+{{- /* Teaching, from data/courses.yaml. Courses: the courses taught more than
+       once, in the data file's order, each with its number in the gutter (where
+       the home stream hangs a post's date), its title linking to the newest
+       syllabus online, a short summary, and a row of its syllabi by term,
+       newest first. Other Syllabi: the courses taught once, newest first, as
+       an index of term, title, and a line of detail. */ -}}
+{{ $data := hugo.Data.courses }}
+<div class="teaching">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="sch-intro">{{ .Content }}</div>
 
-<h1 class="page-title">{{ .Title }}</h1>
+  <section class="sch-section" aria-labelledby="courses">
+    <h2 class="shead" id="courses"><span class="lbl">Courses</span></h2>
+    {{ range $data.courses }}
+    {{ $syllabi := slice }}
+    {{ range .syllabi }}{{ $syllabi = $syllabi | append (partial "syllabus-entry.html" .) }}{{ end }}
+    {{ $syllabi = sort $syllabi "key" "desc" }}
+    {{ $newest := "" }}
+    {{ range $syllabi }}{{ if and (not $newest) .url }}{{ $newest = .url }}{{ end }}{{ end }}
+    <article class="course">
+      <p class="course-num">{{ .number }}</p>
+      <div>
+        <h3 class="course-title">{{ with $newest }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with $newest }}</a>{{ end }}</h3>
+        <p class="course-summary">{{ .summary | $.RenderString (dict "display" "inline") }}</p>
+        <div class="lg-links">
+          <div class="lg-lrow"><span class="lg-lk">Syllabi</span><span class="lg-lv">
+            {{- range $syllabi -}}
+            {{- if .url }}<a href="{{ .url }}">{{ .term }}</a>{{ else }}<span>{{ .term }}<span class="visually-hidden"> (no syllabus online)</span></span>{{ end -}}
+            {{- end -}}
+          </span></div>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </section>
 
-{{ .Content }}
-
+  <section class="sch-section" aria-labelledby="other-syllabi">
+    <h2 class="shead" id="other-syllabi"><span class="lbl">Other Syllabi</span></h2>
+    {{ $other := slice }}
+    {{ range $data.other }}
+      {{ $s := partial "syllabus-entry.html" . }}
+      {{ $title := .title | default "" }}
+      {{ $detail := .detail | default "" }}
+      {{ with $s.page }}
+        {{ $title = $title | default .Title }}
+        {{- /* the course number without its section: "HIST 696-001" → "HIST 696" */ -}}
+        {{ $detail = $detail | default (replaceRE `-[A-Z0-9]+\b` "" .Params.coursenum) }}
+      {{ end }}
+      {{ if or (not $title) (not $s.url) }}{{ errorf "data/courses.yaml: the %s syllabus under other needs a title and a url (or a page)" $s.term }}{{ end }}
+      {{ $other = $other | append (merge $s (dict "title" $title "detail" $detail)) }}
+    {{ end }}
+    {{ range sort $other "key" "desc" }}
+    <div class="syl-row">
+      <a class="syl-term" href="{{ .url }}"><span class="visually-hidden">Syllabus: </span>{{ .term }}<i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+      <div>
+        <a class="idx-title" href="{{ .url }}">{{ $.RenderString (dict "display" "inline") .title }}</a>
+        {{- with .detail }}
+        <p class="idx-desc">{{ . }}</p>
+        {{- end }}
+      </div>
+    </div>
+    {{ end }}
+  </section>
+</div>
 {{ end }}

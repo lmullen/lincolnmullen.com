@@ -1,0 +1,18 @@
+{{- /* Resolves one syllabus from data/courses.yaml into what the Teaching page
+       needs: its term, its url ("" when it is not online), a sort key (newest
+       highest), and, for a syllabus on this site, its page. A `page` names a
+       bundle under content/courses/; anything else gives its own `term` and
+       `url`. Call with the entry: {{ partial "syllabus-entry.html" . }} */ -}}
+{{- $term := .term | default "" -}}
+{{- $url := .url | default "" -}}
+{{- $page := false -}}
+{{- with .page -}}
+  {{- $page = site.GetPage (printf "/courses/%s" .) -}}
+  {{- if not $page }}{{ errorf "data/courses.yaml: no syllabus page content/courses/%s" . }}{{ end -}}
+  {{- $term = printf "%s %v" $page.Params.semester $page.Params.year -}}
+  {{- $url = $page.RelPermalink -}}
+{{- end -}}
+{{- $parts := split $term " " -}}
+{{- $season := index (dict "Spring" 1 "Summer" 2 "Fall" 3) (index $parts 0) -}}
+{{- if or (ne (len $parts) 2) (not $season) }}{{ errorf "data/courses.yaml: a syllabus needs a page or a term like \"Spring 2017\", not %q" $term }}{{ end -}}
+{{- return (dict "term" $term "url" $url "page" $page "key" (add (mul (int (index $parts 1)) 10) $season)) -}}

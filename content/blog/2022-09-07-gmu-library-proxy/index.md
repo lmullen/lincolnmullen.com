@@ -37,4 +37,4 @@ Here is what adding the bookmark looks like in FireFox.
 
 If you are on the URL that is paywalled, you can then click the bookmarklet, which will take you to the proxied URL. (Note that unlike in the video below, you will likely have to sign in with your GMU password.)
 
-{{< video src="03-proxy.mp4" caption="Clicking on the bookmarklet will take you to the proxied version." autoplay=true >}}
+{{< video src="03-proxy.mp4" width="2664" height="1918" caption="Clicking on the bookmarklet will take you to the proxied version." autoplay=true >}}

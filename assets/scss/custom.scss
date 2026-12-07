@@ -92,6 +92,10 @@ $bp-stack: 640px; /* header, hero links and home stream go single-column; subscr
 /* Navy & Orange — Light Mode */
 :root,
 [data-bs-theme="light"] {
+  /* Native controls, form fields, and scrollbars follow the theme. The
+     <meta name="color-scheme"> in baseof.html covers the moment before this
+     stylesheet loads. */
+  color-scheme: light;
   /* Identity tokens — light. Twelve colors in four roles (text, brand, lines,
      surface), plus the cobalt band below. */
   --navy: #1b54c0; /* links (prose and UI), nav, name */
@@ -134,6 +138,7 @@ $bp-stack: 640px; /* header, hero links and home stream go single-column; subscr
 
 /* Navy & Orange — Dark Mode */
 [data-bs-theme="dark"] {
+  color-scheme: dark; /* restated: the :root rule above would otherwise win over Bootstrap's */
   --bs-body-bg: #15171c;
   --bs-body-color: #c2c7d0;
   --bs-emphasis-color: #f8f9fa;
@@ -612,6 +617,15 @@ sup.footnote-ref {
      character rather than run past the dialog's edge. */
   overflow-wrap: anywhere;
 }
+/* "Copied" or "Copy failed" beside a citation's Copy button (main.js) */
+.copy-status {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--sec);
+}
+.copy-status.copy-failed {
+  color: var(--bs-danger-text-emphasis);
+}
 
 /* ============================================================
    Homepage identity — ported from the Claude Design prototype
@@ -870,8 +884,13 @@ sup.footnote-ref {
 .sb-links :is(a, .link-button):hover {
   color: var(--accent-soft);
 }
-.sb-links a:hover .bi-arrow-right {
-  transform: translateX(0.2em);
+/* The arrow nudges, the lifts on covers (.sf-media, .sv), and the nudge on
+   .rm move things, so they happen only for readers who haven't asked for
+   reduced motion. Color and shadow changes still happen for everyone. */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-links a:hover .bi-arrow-right {
+    transform: translateX(0.2em);
+  }
 }
 
 /* The bar's vertical form, for the blog sidebar */
@@ -1167,8 +1186,10 @@ sup.footnote-ref {
   font-size: 0.9em;
   transition: transform 0.15s;
 }
-.rm:hover i {
-  transform: translateX(0.2em);
+@media (prefers-reduced-motion: no-preference) {
+  .rm:hover i {
+    transform: translateX(0.2em);
+  }
 }
 
 /* Link / Via / Crossposted affordance line */
@@ -2025,7 +2046,6 @@ figure.sideimg {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .sf-media a:hover img {
-  transform: translateY(-3px);
   box-shadow: 0 0 0 1px var(--rule), 0 18px 36px -14px rgba(22, 32, 58, 0.45);
 }
 /* book covers are objects, not screenshots: square corners and a deeper shadow */
@@ -2109,8 +2129,20 @@ figure.sideimg {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .sv:hover img {
-  transform: translateY(-3px);
   box-shadow: 0 0 0 1px var(--rule), 0 18px 36px -14px rgba(22, 32, 58, 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-media a:hover img,
+  .sv:hover img {
+    transform: translateY(-3px);
+  }
+}
+/* The video shortcode: as wide as its column, at the aspect ratio its
+   width and height attributes give */
+.post-video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .sv-title {
   display: block;

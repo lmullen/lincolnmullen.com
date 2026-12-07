@@ -33,20 +33,63 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   }
 }
 
-// Copy-to-clipboard for elements with data-copy-target
-document.addEventListener('click', (e) => {
+// Copy-to-clipboard for buttons with data-copy-target (the citation dialog in
+// layouts/blog/single.html). The result, "Copied" or "Copy failed", goes in the
+// role="status" span after the button, which both shows it and announces it,
+// and the icon changes to match. innerText, unlike textContent, keeps the text
+// as it is rendered: no stray template whitespace.
+const copyTimers = new WeakMap();
+let lastCopyMessage = '';
+
+function reportCopy(btn, ok) {
+  const status = btn.nextElementSibling?.matches('[role="status"]') ? btn.nextElementSibling : null;
+  const icon = btn.querySelector('i');
+  clearTimeout(copyTimers.get(btn));
+  let message = ok ? 'Copied' : 'Copy failed';
+  // VoiceOver skips a message identical to the last one; a no-break space
+  // makes it differ without being read aloud.
+  if (message === lastCopyMessage) message += ' ';
+  lastCopyMessage = message;
+  if (icon) icon.className = ok ? 'bi bi-check2' : 'bi bi-exclamation-triangle';
+  if (status) {
+    status.textContent = '';
+    status.classList.toggle('copy-failed', !ok);
+    requestAnimationFrame(() => { status.textContent = message; });
+  }
+  copyTimers.set(btn, setTimeout(() => {
+    if (icon) icon.className = 'bi bi-clipboard';
+    if (status) status.textContent = '';
+  }, 2000));
+}
+
+document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-copy-target]');
   if (!btn) return;
   const target = document.getElementById(btn.dataset.copyTarget);
   if (!target) return;
-  navigator.clipboard.writeText(target.textContent.trim()).then(() => {
-    const icon = btn.querySelector('i');
-    if (icon) {
-      icon.className = 'bi bi-check2';
-      setTimeout(() => { icon.className = 'bi bi-clipboard'; }, 1500);
-    }
-  });
+  try {
+    // Throws where navigator.clipboard is missing (an insecure context) or
+    // the browser refuses the write, which lands in the failure path.
+    await navigator.clipboard.writeText(target.innerText.trim());
+    reportCopy(btn, true);
+  } catch {
+    reportCopy(btn, false);
+  }
 });
+
+// Autoplaying videos (layouts/shortcodes/video.html) don't play for readers
+// who prefer reduced motion; the controls still let them play one. The videos
+// load lazily, below the fold, so this runs before they would start.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const stopAutoplay = (reduce) => {
+  if (!reduce) return;
+  for (const video of document.querySelectorAll('video[autoplay]')) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+};
+stopAutoplay(reducedMotion.matches);
+reducedMotion.addEventListener('change', (e) => stopAutoplay(e.matches));
 
 // Email signup (layouts/partials/subscribe-modal.html). Submit the form to Kit
 // in the background and show Kit's answer in the modal. Kit's endpoint allows

@@ -41,7 +41,8 @@
      <dialog>, styled as .site-dialog in custom.scss. Opening it focuses
      the heading (tabindex="-1" autofocus), not the first button, so no button
      starts out highlighted and a screen reader reads the title; Tab then moves
-     to the buttons. */}}
+     to the buttons. Each Copy button's hidden text names what it copies, and
+     the role="status" span after it shows and announces the result (main.js). */}}
 <dialog id="cite-dialog" class="site-dialog" aria-labelledby="cite-dialog-title" closedby="any">
   <header class="site-dialog-header">
     <h1 class="site-dialog-title" id="cite-dialog-title" tabindex="-1" autofocus>Suggested citation</h1>
@@ -52,15 +53,17 @@
       <p class="smallcaps-header mb-1">Footnote</p>
       <p id="cite-footnote" class="mb-1">Lincoln Mullen, &ldquo;{{ $.RenderString (dict "display" "inline") . }},&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}, <span class="font-monospace">{{ $.Permalink }}</span>.</p>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-footnote">
-        <i class="bi bi-clipboard"></i> Copy
+        <i class="bi bi-clipboard" aria-hidden="true"></i> Copy<span class="visually-hidden"> footnote</span>
       </button>
+      <span class="copy-status" role="status"></span>
     </div>
     <div>
       <p class="smallcaps-header mb-1">Bibliography</p>
       <p id="cite-bibliography" class="mb-1">Mullen, Lincoln. &ldquo;{{ $.RenderString (dict "display" "inline") . }}.&rdquo; <em>{{ site.Params.blogFeedTitle }}</em> (blog), {{ $.Date.Format site.Params.dateForms.long }}. <span class="font-monospace">{{ $.Permalink }}</span>.</p>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="cite-bibliography">
-        <i class="bi bi-clipboard"></i> Copy
+        <i class="bi bi-clipboard" aria-hidden="true"></i> Copy<span class="visually-hidden"> bibliography</span>
       </button>
+      <span class="copy-status" role="status"></span>
     </div>
   </div>
 </dialog>

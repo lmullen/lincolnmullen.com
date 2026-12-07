@@ -92,6 +92,7 @@ Use the `figure` shortcode for images with a caption, the `image` shortcode for 
 - `{{</* image src="file.gif" */>}}` - GIFs and SVGs pass through without processing
 - `{{</* figure src="file.jpg" caption="Markdown caption" */>}}` - Numbered figure, breaking out to the wide column; `link`, `alt`, `class`, and `width` (1x pixels) are optional
 - `{{</* sideimage src="file.jpg" alt="description" caption="Optional caption" */>}}` - Small image floated right, half in the text column and half in the gutter, with an unnumbered caption; `link` and `side="left"` are optional. Works in both blog posts and pages.
+- `{{</* video src="file.mp4" width="1280" height="720" caption="Markdown caption" */>}}` - MP4 from the page bundle, loaded lazily; give the video's pixel size so the page reserves its space. `autoplay=true` plays it muted on a loop, except for readers who prefer reduced motion
 
 Image `src` values are page-bundle filenames, or global assets with a leading slash (`/img/photo.jpeg`).
 

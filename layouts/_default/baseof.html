@@ -113,7 +113,10 @@
 	{{ partial "subscribe-modal.html" . }}
 
 	{{ $js :=resources.Get "js/main.js" | js.Build (dict "targetPath" "js/main.js" "minify" true) | resources.Fingerprint "md5" }}
-	<script src="{{ $js.RelPermalink }}" defer></script>
+	{{/* The Invoker Commands polyfill is a separate file that main.js loads only
+	     in browsers without command/commandfor support. */}}
+	{{ $invokers := resources.Get "js/invokers.js" | js.Build (dict "targetPath" "js/invokers.js" "minify" true) | resources.Fingerprint "md5" }}
+	<script src="{{ $js.RelPermalink }}" data-invokers-polyfill="{{ $invokers.RelPermalink }}" defer></script>
 
 	{{ partial "analytics.html" . }}
 

@@ -512,13 +512,105 @@ sup.footnote-ref {
   font-weight: 500;
 }
 
-/* Faster modal animation */
-.modal.fade {
-  transition: opacity 0.08s linear;
+/* A <button> that looks like the links around it: the "Email" and
+   "Suggested citation" buttons that open the site's dialogs. They are buttons
+   because they open a dialog rather than go anywhere. The surrounding rules
+   (.sb-links, .bs-band, .rb .rv) give them their link styles. */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
 }
 
-.modal.fade .modal-dialog {
-  transition: transform 0.1s ease-out;
+/* The site's modal dialogs (subscribe-modal.html, the suggested citation in
+   blog/single.html): native <dialog> elements opened with showModal(), so the
+   browser handles focus, Esc, and the inert page behind them. Centered by
+   the browser's own dialog:modal styles. */
+.site-dialog {
+  width: 32rem;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: var(--radius);
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  box-shadow: var(--bs-box-shadow);
+
+  /* A quick fade, plus a short drop for readers who have not asked for
+     reduced motion. Closing animates only where the browser can transition
+     display and overlay (Chromium); elsewhere the dialog closes at once. */
+  opacity: 0;
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
+  /* Separate from the transition shorthand, which older browsers would drop */
+  transition-behavior: allow-discrete;
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -1.5rem;
+  }
+}
+.site-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+  @starting-style {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      translate: 0 -1.5rem;
+    }
+  }
+}
+.site-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.site-dialog[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+  @starting-style {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+/* Keep scrolling inside the dialog or over the backdrop from scrolling the
+   page behind it. Both rules are needed: ::backdrop is not a scroll
+   container unless it has overflow set. */
+.site-dialog:modal {
+  overscroll-behavior: contain;
+}
+.site-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.site-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.site-dialog-title {
+  margin: 0;
+  font-size: 1rem;
+}
+/* A title that takes focus when its dialog opens (tabindex="-1" autofocus)
+   only parks focus there; it is not a control, so it gets no focus ring. */
+.site-dialog-title:focus {
+  outline: none;
+}
+.site-dialog-body {
+  padding: 1rem;
+  /* Let a long URL (the permalinks in the suggested citation) break at any
+     character rather than run past the dialog's edge. */
+  overflow-wrap: anywhere;
 }
 
 /* ============================================================
@@ -763,19 +855,19 @@ sup.footnote-ref {
   align-items: center;
   gap: 0.4rem 1.1rem; /* no separators: the gap alone sets the links apart */
 }
-.sb-links a {
+.sb-links :is(a, .link-button) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   @include serif-ui-link;
   color: #fff;
 }
-.sb-links a i {
+.sb-links :is(a, .link-button) i {
   color: var(--accent-soft); /* 4.5:1 on the cobalt; the orange text color is only 1.4:1 */
   font-size: 0.95rem;
   transition: transform 0.15s;
 }
-.sb-links a:hover {
+.sb-links :is(a, .link-button):hover {
   color: var(--accent-soft);
 }
 .sb-links a:hover .bi-arrow-right {
@@ -795,17 +887,17 @@ sup.footnote-ref {
 .bs-band .sb-eyebrow {
   margin-bottom: 0.15rem;
 }
-.bs-band a {
+.bs-band :is(a, .link-button) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   @include serif-ui-link;
   color: #fff;
 }
-.bs-band a i {
+.bs-band :is(a, .link-button) i {
   color: var(--accent-soft);
 }
-.bs-band a:hover {
+.bs-band :is(a, .link-button):hover {
   color: var(--accent-soft);
 }
 
@@ -1186,11 +1278,11 @@ a.pill:hover {
   font: 400 var(--prose-sm)/1.4 "Source Serif 4", "Source Serif 4 Fallback", serif;
   color: var(--body);
 }
-.rb .rv a {
+.rb .rv :is(a, .link-button) {
   color: var(--navy);
   text-decoration: none;
 }
-.rb .rv a:hover {
+.rb .rv :is(a, .link-button):hover {
   color: var(--orange-text);
 }
 /* Outbound link + arrow (Link / Via / Crossposted, via ext-link.html): the last

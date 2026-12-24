@@ -1,19 +1,37 @@
-// Bootstrap JS — modular imports
-// Mirrors assets/scss/main.scss: uncomment components as needed.
-// Each import pulls only that component + its dependencies via esbuild tree-shaking.
+// The site uses no Bootstrap JavaScript. Its dialogs are native <dialog>
+// elements, opened and closed by buttons with command and commandfor
+// attributes, so the browser handles them without script. The two blocks
+// below fill gaps in browsers that lack part of that.
 
-// import Alert from 'bootstrap/js/dist/alert';
-// import Button from 'bootstrap/js/dist/button';
-// import Carousel from 'bootstrap/js/dist/carousel';
-// import Collapse from 'bootstrap/js/dist/collapse';
-// import Dropdown from 'bootstrap/js/dist/dropdown';
-import Modal from 'bootstrap/js/dist/modal';
-// import Offcanvas from 'bootstrap/js/dist/offcanvas';
-// import Popover from 'bootstrap/js/dist/popover';
-// import ScrollSpy from 'bootstrap/js/dist/scrollspy';
-// import Tab from 'bootstrap/js/dist/tab';
-// import Toast from 'bootstrap/js/dist/toast';
-// import Tooltip from 'bootstrap/js/dist/tooltip';
+// Invoker Commands (command/commandfor). Where a browser lacks them, load the
+// polyfill, built as its own file by baseof.html, which passes its URL in
+// data-invokers-polyfill on this script's tag.
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  const src = document.currentScript?.dataset.invokersPolyfill;
+  if (src) {
+    const script = document.createElement('script');
+    script.src = src;
+    document.head.append(script);
+  }
+}
+
+// closedby="any" (a click outside closes the dialog). Where a browser lacks
+// it (Safari), close on a press and release that both land outside the
+// dialog's box. Testing the pointer position rather than event.target matters:
+// the dialog itself is the target for clicks on its own padding.
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e, dialog)) dialog.close();
+    });
+  }
+}
 
 // Copy-to-clipboard for elements with data-copy-target
 document.addEventListener('click', (e) => {
@@ -37,9 +55,9 @@ document.addEventListener('click', (e) => {
 // messages. If the request itself fails, fall back to a plain form post.
 const subscribeForm = document.querySelector('[data-subscribe-form]');
 if (subscribeForm) {
-  const modal = document.getElementById('subscribeModal');
-  const status = modal.querySelector('[data-subscribe-status]');
-  const note = modal.querySelector('[data-subscribe-note]');
+  const dialog = document.getElementById('subscribe-dialog');
+  const status = dialog.querySelector('[data-subscribe-status]');
+  const note = dialog.querySelector('[data-subscribe-note]');
   const button = subscribeForm.querySelector('button[type="submit"]');
 
   const say = (text, kind) => {
@@ -88,8 +106,8 @@ if (subscribeForm) {
     }
   });
 
-  // Reset the form when the modal closes, so it starts fresh next time.
-  modal.addEventListener('hidden.bs.modal', () => {
+  // Reset the form when the dialog closes, so it starts fresh next time.
+  dialog.addEventListener('close', () => {
     subscribeForm.reset();
     subscribeForm.hidden = false;
     note.hidden = false;

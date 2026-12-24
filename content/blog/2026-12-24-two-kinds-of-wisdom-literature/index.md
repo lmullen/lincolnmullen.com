@@ -1,6 +1,6 @@
 ---
 title: "Two kinds of wisdom literature"
-date: '2026-12-24T14:17:53-05:00'
+date: '2026-12-24T14:21:48-05:00'
 slug: "two-kinds-of-wisdom-literature"
 draft: false
 description: "Two sources of modern wisdom literature: Frog and Toad, and Merlin Mann's Wisdom Project."
@@ -32,4 +32,4 @@ On the practical side is Merlin Mann’s [Wisdom Project](http://wisdom.limo). I
 
 Is this wisdom for a middle-aged, middle-class man? Yes, probably. But that's what I am, and I'm not too proud to find help where I can. Arranged in bullet points like the Proverbs, there is a lot in Mann about living life prudently but joyfully, a lot about caring for oneself and about understanding others.
 
-Then there is the most poignant wisdom literature of the modern era. I mean Arnold Lobel's Frog and Toad. These are no more children's stories than the parables of Jesus of Nazareth. "Cookies," for example, is as insightful on the will as Augustine in _The City of God_, and rather more understandable and understanding of the human (or amphibian) predicament. To my way of thinking, "The Surprise" is the best tale in the English language. The chiasmus of Frog raking leaves for Toad and Toad for Frog captures the joy of friendship in Job, and the wind captures the vanity and vexation of spirit of Ecclesiastes.
+Then there is the most poignant wisdom literature of the modern era. I mean Arnold Lobel's Frog and Toad. These are no more children's stories than the parables of Jesus of Nazareth. "Cookies," for example, is as insightful on the will as Augustine in _The City of God_, rather more understandable, and rather more understanding of the human (or amphibian) predicament. To my way of thinking, "The Surprise" is the best tale in the English language. Frog secretly rakes Toad's leaves, while Toad secretly rakes Frog's leaves. Unbeknownst to either, a big wind undoes their work. Even though arguably they have accomplished nothing, each goes to sleep joyfully having put care for his friend first before his own needs. The chiasmus of Frog raking leaves for Toad and Toad for Frog is not unlike the friendship scenes in Job, and the wind captures the vanity and vexation of spirit of Ecclesiastes.

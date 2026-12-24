@@ -1,16 +1,15 @@
 ---
 title: "Two kinds of wisdom literature"
-date: '2026-12-24T14:12:00-05:00'
+date: '2026-12-24T14:17:53-05:00'
 slug: "two-kinds-of-wisdom-literature"
 draft: false
 description: "Two sources of modern wisdom literature: Frog and Toad, and Merlin Mann's Wisdom Project."
 social:
   bluesky: "The Wisdom Project is like the proverbs; Frog and Toad are like Ecclesiastes. https://lincolnmullen.com/blog/two-kinds-of-wisdom-literature/"
   mastodon: "The Wisdom Project is like the proverbs; Frog and Toad are like Ecclesiastes. https://lincolnmullen.com/blog/two-kinds-of-wisdom-literature/"
-  linkedin: "The Wisdom Project is like the proverbs; Frog and Toad are like Ecclesiastes. https://lincolnmullen.com/blog/two-kinds-of-wisdom-literature/"
 ---
 
-I was never much drawn to the wisdom literature of the Bible when I was younger and a committed Christian. Now that I am older and not, they are the only parts of the Bible I occasionally read for my own sake. When I read, I read mostly from the [Hebrew Bible](https://link.amazon/B05cHlmmr), from Job and Ecclesiastes.
+I was never much drawn to the wisdom literature of the Bible when I was younger and a committed Christian. Now that I am older and not, the wisdom books are the only parts of the Bible I occasionally read for my own sake. When I read, I read mostly from the [Hebrew Bible](https://link.amazon/B05cHlmmr), from Job and Ecclesiastes.
 
 I also find myself drawn to wisdom literature outside the Christian scriptures. Like the Christian scriptures, that modern wisdom literature oscillates between mundane practicalities and deeper meanings. 
 

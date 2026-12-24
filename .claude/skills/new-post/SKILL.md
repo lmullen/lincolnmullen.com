@@ -10,17 +10,17 @@ Take a post from its source to a pull request that the user can check on a previ
 Three rules hold throughout.
 
 - **Every post ends as a pull request.** Never commit or push a post to `main`, wherever it came from and however small it is.
-- **The words are the user's.** Fix obvious errors, but do not reword the post, and do not write the description or social media text yourself.
+- **The words are the user's.** Fix obvious errors, but do not reword the post, and do not write the description or social media text yourself. The history of edits stays in the conversation with the user and never goes on GitHub.
 - **Work straight through.** Do the steps in order without stopping to ask permission for each one. Pause only where a step below says to: for an actual error you cannot resolve, or for text that needs the user's judgment. When you pause, ask everything you have at once, then carry on.
 
 When the user asks for only part of this on a post that already has a branch (for example, "tag this post" or "review this post"), do just that step, on that branch.
 
 ## 1. Find the source
 
-A post starts in one of three places. If the user doesn't say which post, and more than one candidate exists, ask.
+Assume that a new post comes from Obsidian. The user will say so when it comes from somewhere else.
 
-- **A bundle in `content/blog/`.** Usually an untracked directory in the main checkout with `draft: true`, which the user wrote in their editor. `git status --short content/blog` in the main checkout lists them.
-- **A note in Obsidian**, in `/Users/lmullen/notes/writing/blog`. That folder is mounted only in the Docker sandbox; if it is absent, say so rather than looking elsewhere. The filename, without `.md`, is the working title. The note's `writing-*` fields (`writing-status`, `writing-type`, and so on) belong to Obsidian and do not go into the post. Notes whose status is `completed` are already posts. A note may also carry some of the post's own fields; see "Post fields in an Obsidian note" below.
+- **A note in Obsidian** (the default), in `/Users/lmullen/notes/writing/blog`. That folder is mounted only in the Docker sandbox; if it is absent, say so rather than looking elsewhere. The filename, without `.md`, is the working title, and the user will usually name the note by it. If they don't say which note, ask. The note's `writing-*` fields (`writing-status`, `writing-type`, and so on) belong to Obsidian and do not go into the post. The folder is read-only, and the user manages the notes: never change one, and don't remind the user to update it.
+- **A bundle the user put in `content/blog/`.** Usually an untracked directory in the main checkout; `git status --short content/blog` lists it.
 - **The prompt.** Text the user types or a file they provide. When the user gives exact wording, use it verbatim.
 
 ### Post fields in an Obsidian note
@@ -37,17 +37,17 @@ If a field's meaning is unclear (an unfamiliar name or short form), pause and as
 
 Read the whole source before going on. If the source is plainly unfinished (an outline, a stub of a sentence or two under a long-form title, notes to self, `TODO` markers), pause and ask whether to go ahead.
 
-## 2. Issue, worktree, and branch
+## 2. Branch
 
-Follow the Git and GitHub rules (the lmullen-agent kit, and the "Git and GitHub" section of `CLAUDE.md`). What is specific to posts:
+Follow the Git and GitHub rules (the lmullen-agent kit), with the exceptions for posts in the "Blog posts" part of the "Git and GitHub" section of `CLAUDE.md`: a post gets no issue, no worktree, and no local preview server. If the work turns up a change to the website itself (a template, a style, a shortcode), that is not part of the post: give it its own issue, worktree, and pull request.
 
-- Find or create an issue for the post, and make sure it carries the `post` label (`gh issue create --label post ...`, or `gh issue edit <n> --add-label post` for an existing issue). Move it to `In progress` on the board.
-- Name the branch `draft-post-<short-slug>-<issue number>`, where `<short-slug>` is a short, lowercase, hyphenated description of the post (e.g. `draft-post-zelda-on-paper-212`). The branch name becomes part of the preview URL, so keep it short.
-- Work in a worktree based on the current `origin/main`, and start the local Hugo server there as `CLAUDE.md` describes.
+- Work in the main checkout. Check `git status` first. If the checkout is on another branch, or has uncommitted changes other than the post's own bundle, pause and ask.
+- Create the branch from the current `origin/main`: `git fetch origin`, then `git switch --no-track -c new-post-<slug> origin/main`, where `<slug>` is the slug the post is likely to have (step 3).
+- Keep the branch name to 41 characters, which leaves 32 for the slug. Cloudflare joins it to the worker's name in a hostname label of at most 63 characters, and makes no branch preview for a longer name. Shorten a long slug in the branch name only, not in the post.
 
 ## 3. Build the page bundle
 
-Do not run `./new-post.sh`; it is the user's own tool and ends by opening VS Code. Create the bundle in the worktree by hand, using `archetypes/blog/index.md` as the model for the front matter.
+Do not run `./new-post.sh`; it is the user's own tool and ends by opening VS Code. Create the bundle by hand, using `archetypes/blog/index.md` as the model for the front matter.
 
 - **Untitled post**: the directory and `slug` are the timestamp, `YYYY-MM-DD-HH-MM-SS`. Omit the `title` field entirely; do not leave it as `""`.
 - **Titled post**: the directory is `YYYY-MM-DD-<slug>`, where the slug is the lowercased, hyphenated title with punctuation removed.
@@ -57,11 +57,13 @@ Do not run `./new-post.sh`; it is the user's own tool and ends by opening VS Cod
 
 By source:
 
-- **Existing bundle**: move it out of the main checkout and into the worktree (`mv`, from the main checkout's `content/blog/<dir>` to the worktree's), so that nothing is left behind to collide with `main` after the merge. Then bring it up to date, since the bundle may have sat for a while: set `date` to now, and rename the directory to match (the timestamp, with the same change to `slug`, for an untitled post; the `YYYY-MM-DD` prefix for a titled one).
-- **Obsidian note**: copy the body into a new bundle dated now. Do not change the note yet (see step 9). Convert Obsidian syntax to what the site uses: `![[image.png]]` embeds become shortcodes (find the image in the vault and copy it into the bundle), and `[[wikilinks]]` become plain text or, if they point at something public, ordinary links. If an embed or link can't be resolved, pause and ask.
+- **Existing bundle**: use it where it is, but bring it up to date, since it may have sat for a while: set `date` to now, and rename the directory to match (the timestamp, with the same change to `slug`, for an untitled post; the `YYYY-MM-DD` prefix for a titled one).
+- **Obsidian note**: copy the body into a new bundle dated now. Convert Obsidian syntax to what the site uses: `![[image.png]]` embeds become shortcodes (find the image in the vault and copy it into the bundle), and `[[wikilinks]]` become plain text or, if they point at something public, ordinary links. If an embed or link can't be resolved, pause and ask.
 - **Prompt**: write the text into a new bundle dated now.
 
 ### Images
+
+The user may add an image to the bundle after the post is under way and say where it goes.
 
 - Store each image in the page bundle, with a short, hyphenated filename that conveys the content (e.g. `zelda-paper-map.jpg`), not just a timestamp.
 - Set `image:` in the front matter to the filename of the main image, so link previews show it. A post whose body has an image must have this field.
@@ -72,7 +74,7 @@ By source:
 
 Check the post, fix what is obviously wrong, and keep a list of what you changed for the handoff.
 
-Proofread properly: read the body sentence by sentence, not in one skim, and look at punctuation (missing commas around parenthetical phrases such as "to be sure" or "of course") as well as spelling. Check every quotation against its source, including familiar ones quoted from memory, and every internal link against the post it points to. If you can't reach a source, say in the handoff which quotation you couldn't check. Never write "no fixes" in the pull request unless you have done this pass.
+Proofread properly: read the body sentence by sentence, not in one skim, and look at punctuation (missing commas around parenthetical phrases such as "to be sure" or "of course") as well as spelling. Check every quotation against its source, including familiar ones quoted from memory, and every internal link against the post it points to. If you can't reach a source, say in the handoff which quotation you couldn't check. Never report "no fixes" unless you have done this pass.
 
 **Fix without asking:**
 
@@ -109,7 +111,7 @@ tags:
 
 ## 6. Description and social media text
 
-Do not draft this text. It comes from the user, in this order of preference:
+Do not draft this text. The user normally supplies a draft description and one draft social media text. Reuse the social media text as it is for every platform, and adapt it for a platform only when the user gives specific instructions. When something is missing, use this order of preference:
 
 1. **Text the user supplied** for a field, in the source's front matter or in the prompt. Use it as given (with a `PERMALINK` placeholder filled in; see step 1). If they supplied text for one platform only, use it for the others too, as long as it fits.
 2. **The description.** If the post has a `description`, the social text for each platform is the description.
@@ -128,7 +130,7 @@ Rules:
 
 - Plain text only: strip Markdown such as italics from the text. No hashtags.
 - `bluesky` is at most 300 characters and `mastodon` at most 500, including the link. Do not guess: count with `printf '%s' "<text>" | wc -m`. If the text is too long, do not trim or rephrase it; pause and ask the user for a shorter version.
-- If the user says to skip a platform, set its field to `""`. A post with an empty `bluesky` or `mastodon` field is left out of that platform's feed.
+- If the user says to skip a platform, remove its field, or set it to `""`. A post without text for `bluesky` or `mastodon` is left out of that platform's feed.
 - Use double-quoted strings on one line. For multi-paragraph `linkedin` text, use a literal block scalar (`|`).
 
 ```yaml
@@ -141,35 +143,34 @@ social:
 
 ## 7. Build check
 
-Run `./gen-cache.sh` from the worktree. It builds the site with the production settings, so it catches template and front matter errors, and it adds the post's image variants to the processed-image cache (`resources/_gen/images`) and removes stale ones. It refuses to run if `hugo` is not the version pinned in `.mise.toml`; see "Processed-image cache" in `CLAUDE.md`.
+Run `./gen-cache.sh` (after `npm ci`, if `node_modules` is missing). It builds the site with the production settings, so it catches template and front matter errors, and it adds the post's image variants to the processed-image cache (`resources/_gen/images`) and removes stale ones. It refuses to run if `hugo` is not the version pinned in `.mise.toml`; see "Processed-image cache" in `CLAUDE.md`.
 
-Then look at the post on the local server to confirm it renders: the title or its absence, images, and links. A build failure is an actual error: fix it if the cause is in the post, and otherwise pause and report it.
+Don't start a local preview server unless the user asks for one. To confirm that the post renders, build into a scratch directory (`hugo --minify -d <directory>`) and check the post's HTML there: the title or its absence, images, and links. A build failure is an actual error: fix it if the cause is in the post, and otherwise pause and report it.
 
 ## 8. Commit, push, and pull request
 
-- **Update the date before every commit.** Each time you commit to the post's branch, the first commit and every later one (review fixes, social text, changes the user asks for), first set the post's `date` to the current time, in the format from step 3. The post should carry the time it was last worked on, so that it is current whenever it is merged. Change only `date`: leave the directory name and `slug` as they were when the bundle was built, so that the permalink, the social media links, and the preview URL stay the same from one commit to the next. If the user has asked for a particular date, keep theirs.
-- **Keep the slug in step with the title.** The exception to the rule above: if the title of a post that has not yet been published changes, rename the slug and the directory to match the new title without asking, update the permalink in the social media text, and run `./gen-cache.sh`, since the cache paths include the slug. Once a post is published, never change its slug.
+- **Look for the user's own edits first.** The user edits the post in the same checkout while you work. Before every change and every commit, run `git status` and `git diff`, keep whatever they changed, proofread it as in step 4, and commit it along with your own changes.
+- **Update the date before every commit**, the first and every later one: set the post's `date` to the current time, in the format from step 3, so that it is current whenever the post is merged. Change only `date`: leave the directory name and `slug` as they were, so that the permalink, the social media links, and the preview URL stay the same from one commit to the next. If the user has asked for a particular date, keep theirs.
+- **Keep the slug in step with the title.** The exception to the rule above: if the title of a post that has not yet been published changes, rename the slug and the directory to match the new title without asking, update the permalink in the social media text, and run `./gen-cache.sh`, since the cache paths include the slug. Leave the branch name alone. Once a post is published, never change its slug.
 - Commit the bundle together with the cache changes (`git add -A resources/_gen/images`), plus any change to `tags.md` or `CLAUDE.md` from the steps above.
-- Push the branch, so Cloudflare builds a preview.
-- Open the pull request **ready for review, not as a draft**, with `lmullen` as the reviewer and `Closes #<n>` in the body. In the body, list the fixes you made in step 4, so the user can see every change to their text.
+- Push the branch after every commit, so Cloudflare builds a preview.
+- Open the pull request **ready for review, not as a draft**, with `lmullen` as the reviewer. The body says what the post is, in a sentence, and nothing else apart from the attribution lines. Never mention fixes, suggestions, open questions, or anything else about how the post was edited, in the pull request, its comments, or the commit messages.
 - Never merge it yourself unless the user asks.
 
-## 9. Close out the source
+## 9. Handoff
 
-After the pull request is open:
+Do not wait for Cloudflare to finish building; the user checks that. Do not paste the full Markdown file into the reply unless the user asks for it. Report:
 
-- **Obsidian note**: never delete, move, or rewrite the note. Change only its `writing-status` front matter field to `completed` (adding the field if the note has none), and leave the body and the other fields as they are. In the Docker sandbox the notes folder may be mounted read-only; if the write fails, don't work around it. Tell the user in the handoff to set `writing-status: completed` themselves.
-- **Existing bundle**: confirm that the directory is gone from the main checkout.
-
-## 10. Handoff
-
-Do not paste the full Markdown file into the reply unless the user asks for it. Report:
-
-- the pull request and issue URLs, and the reviewer;
-- the preview URLs **for the post itself**: the local server and the Cloudflare branch preview, each followed by `/blog/<slug>/` (read the Cloudflare URL from the build, as `CLAUDE.md` says);
-- that `draft` is `false`, so merging publishes the post;
+- the pull request URL, and that merging publishes the post;
+- two Cloudflare preview links, worked out from the branch name: the blog homepage, `https://<branch>-lincolnmullen-dot-com.lincoln-07e.workers.dev/blog/`, and the post itself, the same address followed by `<slug>/`;
 - every fix you made to the text, quoting the before and after;
 - suggestions you did not apply: rewordings, a place for `<!--more-->`;
-- a request for a description, if the post has none;
 - any quotation you could not check against its source;
-- which text each social field uses, and anything you still need from the user, such as social text to write.
+- the tags you chose, or that there are none;
+- anything you still need from the user, such as a description or social media text.
+
+After later changes, report only what changed.
+
+## 10. After the merge
+
+When the user says the post is merged, clean up as the Git rules describe, except that there is no worktree to remove. Confirm the merge, and that the checkout has no uncommitted changes and no unpushed commits; then `git switch main`, `git pull --ff-only origin main`, and delete the local branch with `git branch -D`.

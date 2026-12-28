@@ -66,12 +66,4 @@ export PATH="$work/dart-sass/dart-sass:$work/hugo:$PATH"
 hugo version
 sass --version
 
-# Cloudflare clones only the latest commit. Hugo takes each page's last-modified
-# date (in sitemap.xml and the "Post updated" line) from the Git history, so
-# without the rest of it every page would get the date of the latest commit.
-if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-  git fetch --unshallow --quiet ||
-    echo "cloudflare-build: could not fetch the Git history; last-modified dates will be wrong" >&2
-fi
-
 hugo --cleanDestinationDir --minify --baseURL "https://lincolnmullen.com" "$@"

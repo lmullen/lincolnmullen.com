@@ -1,7 +1,15 @@
 <!-- Cf. https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/_shortcodes/figure.html -->
+{{- /* A video from the page bundle, with a Markdown caption.
+     src: the file. width, height: the video's size in pixels, so the page saves
+     its space before the video loads (Hugo can't read it from the file).
+     autoplay=true: plays muted on a loop; main.js stops it for readers who
+     prefer reduced motion, and the controls let anyone pause it. */ -}}
+{{ $src := .Get "src" | $.Page.Resources.GetMatch }}
 <figure class="my-5">
-	{{ $src := .Get "src" | $.Page.Resources.GetMatch }}
-	<video class="ratio" controls {{ if .Get "autoplay" }} autoplay loop {{ end }}>
+	<video class="post-video" controls preload="metadata" loading="lazy"
+		{{- with .Get "width" }} width="{{ . }}"{{ end }}
+		{{- with .Get "height" }} height="{{ . }}"{{ end }}
+		{{- if .Get "autoplay" }} autoplay loop muted playsinline{{ end }}>
 		<source src="{{ $src.Permalink }}" type="video/mp4">
 		Your browser does not support the video tag.
 	</video>

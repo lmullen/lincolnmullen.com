@@ -1,34 +1,95 @@
-// Bootstrap JS — modular imports
-// Mirrors assets/scss/main.scss: uncomment components as needed.
-// Each import pulls only that component + its dependencies via esbuild tree-shaking.
+// The site uses no Bootstrap JavaScript. Its dialogs are native <dialog>
+// elements, opened and closed by buttons with command and commandfor
+// attributes, so the browser handles them without script. The two blocks
+// below fill gaps in browsers that lack part of that.
 
-// import Alert from 'bootstrap/js/dist/alert';
-// import Button from 'bootstrap/js/dist/button';
-// import Carousel from 'bootstrap/js/dist/carousel';
-// import Collapse from 'bootstrap/js/dist/collapse';
-// import Dropdown from 'bootstrap/js/dist/dropdown';
-import Modal from 'bootstrap/js/dist/modal';
-// import Offcanvas from 'bootstrap/js/dist/offcanvas';
-// import Popover from 'bootstrap/js/dist/popover';
-// import ScrollSpy from 'bootstrap/js/dist/scrollspy';
-// import Tab from 'bootstrap/js/dist/tab';
-// import Toast from 'bootstrap/js/dist/toast';
-// import Tooltip from 'bootstrap/js/dist/tooltip';
+// Invoker Commands (command/commandfor). Where a browser lacks them, load the
+// polyfill, built as its own file by baseof.html, which passes its URL in
+// data-invokers-polyfill on this script's tag.
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  const src = document.currentScript?.dataset.invokersPolyfill;
+  if (src) {
+    const script = document.createElement('script');
+    script.src = src;
+    document.head.append(script);
+  }
+}
 
-// Copy-to-clipboard for elements with data-copy-target
-document.addEventListener('click', (e) => {
+// closedby="any" (a click outside closes the dialog). Where a browser lacks
+// it (Safari), close on a press and release that both land outside the
+// dialog's box. Testing the pointer position rather than event.target matters:
+// the dialog itself is the target for clicks on its own padding.
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e, dialog)) dialog.close();
+    });
+  }
+}
+
+// Copy-to-clipboard for buttons with data-copy-target (the citation dialog in
+// layouts/blog/single.html). The result, "Copied" or "Copy failed", goes in the
+// role="status" span after the button, which both shows it and announces it,
+// and the icon changes to match. innerText, unlike textContent, keeps the text
+// as it is rendered: no stray template whitespace.
+const copyTimers = new WeakMap();
+let lastCopyMessage = '';
+
+function reportCopy(btn, ok) {
+  const status = btn.nextElementSibling?.matches('[role="status"]') ? btn.nextElementSibling : null;
+  const icon = btn.querySelector('i');
+  clearTimeout(copyTimers.get(btn));
+  let message = ok ? 'Copied' : 'Copy failed';
+  // VoiceOver skips a message identical to the last one; a no-break space
+  // makes it differ without being read aloud.
+  if (message === lastCopyMessage) message += ' ';
+  lastCopyMessage = message;
+  if (icon) icon.className = ok ? 'bi bi-check2' : 'bi bi-exclamation-triangle';
+  if (status) {
+    status.textContent = '';
+    status.classList.toggle('copy-failed', !ok);
+    requestAnimationFrame(() => { status.textContent = message; });
+  }
+  copyTimers.set(btn, setTimeout(() => {
+    if (icon) icon.className = 'bi bi-clipboard';
+    if (status) status.textContent = '';
+  }, 2000));
+}
+
+document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-copy-target]');
   if (!btn) return;
   const target = document.getElementById(btn.dataset.copyTarget);
   if (!target) return;
-  navigator.clipboard.writeText(target.textContent.trim()).then(() => {
-    const icon = btn.querySelector('i');
-    if (icon) {
-      icon.className = 'bi bi-check2';
-      setTimeout(() => { icon.className = 'bi bi-clipboard'; }, 1500);
-    }
-  });
+  try {
+    // Throws where navigator.clipboard is missing (an insecure context) or
+    // the browser refuses the write, which lands in the failure path.
+    await navigator.clipboard.writeText(target.innerText.trim());
+    reportCopy(btn, true);
+  } catch {
+    reportCopy(btn, false);
+  }
 });
+
+// Autoplaying videos (layouts/shortcodes/video.html) don't play for readers
+// who prefer reduced motion; the controls still let them play one. The videos
+// load lazily, below the fold, so this runs before they would start.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const stopAutoplay = (reduce) => {
+  if (!reduce) return;
+  for (const video of document.querySelectorAll('video[autoplay]')) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+};
+stopAutoplay(reducedMotion.matches);
+reducedMotion.addEventListener('change', (e) => stopAutoplay(e.matches));
 
 // Email signup (layouts/partials/subscribe-modal.html). Submit the form to Kit
 // in the background and show Kit's answer in the modal. Kit's endpoint allows
@@ -37,9 +98,9 @@ document.addEventListener('click', (e) => {
 // messages. If the request itself fails, fall back to a plain form post.
 const subscribeForm = document.querySelector('[data-subscribe-form]');
 if (subscribeForm) {
-  const modal = document.getElementById('subscribeModal');
-  const status = modal.querySelector('[data-subscribe-status]');
-  const note = modal.querySelector('[data-subscribe-note]');
+  const dialog = document.getElementById('subscribe-dialog');
+  const status = dialog.querySelector('[data-subscribe-status]');
+  const note = dialog.querySelector('[data-subscribe-note]');
   const button = subscribeForm.querySelector('button[type="submit"]');
 
   const say = (text, kind) => {
@@ -88,8 +149,8 @@ if (subscribeForm) {
     }
   });
 
-  // Reset the form when the modal closes, so it starts fresh next time.
-  modal.addEventListener('hidden.bs.modal', () => {
+  // Reset the form when the dialog closes, so it starts fresh next time.
+  dialog.addEventListener('close', () => {
     subscribeForm.reset();
     subscribeForm.hidden = false;
     note.hidden = false;

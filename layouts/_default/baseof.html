@@ -17,6 +17,7 @@
 	{{ end }}
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
 	<meta name="author" content="{{ .Site.Params.author.name }}">
 	{{ if .Description }}
 	<meta name="description" content="{{ .Description }}">
@@ -113,7 +114,10 @@
 	{{ partial "subscribe-modal.html" . }}
 
 	{{ $js :=resources.Get "js/main.js" | js.Build (dict "targetPath" "js/main.js" "minify" true) | resources.Fingerprint "md5" }}
-	<script src="{{ $js.RelPermalink }}" defer></script>
+	{{/* The Invoker Commands polyfill is a separate file that main.js loads only
+	     in browsers without command/commandfor support. */}}
+	{{ $invokers := resources.Get "js/invokers.js" | js.Build (dict "targetPath" "js/invokers.js" "minify" true) | resources.Fingerprint "md5" }}
+	<script src="{{ $js.RelPermalink }}" data-invokers-polyfill="{{ $invokers.RelPermalink }}" defer></script>
 
 	{{ partial "analytics.html" . }}
 

@@ -13,6 +13,7 @@
   "author": "Lincoln Mullen",
   "dependencies": {
     "bootstrap": "^5.3.3",
+    "invokers-polyfill": "^1.0.5",
     "wrangler": "^4.124.0"
   }
 }

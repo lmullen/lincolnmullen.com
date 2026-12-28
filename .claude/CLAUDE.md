@@ -68,7 +68,7 @@ Content types have layout files in `./layouts/` and corresponding content in `./
 
 The blog's title is *Working On It*, after the former newsletter. Spell it with a capital "On" everywhere: in prose, post titles, citations, feeds, and social text. The title comes from `blogFeedTitle` in `config.yaml`, which supplies the label heading the home page's stream, the RSS and JSON feed titles, the `rel="alternate"` links, the suggested citations, and the Zotero "Blog" field; change it there rather than hard-coding it. The nav item and the featured and archive page titles still say "blog," and the subscribe bars say "Subscribe."
 
-The site has no separate newsletter. Issues of the former newsletter, *Working On It*, are ordinary blog posts titled "Working On It #<n>: …" and tagged `newsletter`; their `feedid` keeps the old `/newsletter/<n>/` feed GUID. Email signup offers new posts bundled into an occasional digest: every "Email" link opens a modal (`layouts/partials/subscribe-modal.html`) whose form posts to Kit (`emailSignupAction` in `config.yaml`).
+The site has no separate newsletter. Issues of the former newsletter, *Working On It*, are ordinary blog posts titled "Working On It #<n>: …" and tagged `newsletter`; their `feedid` keeps the old `/newsletter/<n>/` feed GUID. Email signup offers new posts bundled into an occasional digest: every "Email" button opens a native `<dialog>` (`layouts/partials/subscribe-modal.html`) whose form posts to Kit (`emailSignupAction` in `config.yaml`).
 
 Since #19, *Working On It* is an occasional digest of new blog posts, sent by email: it has no content of its own. Issues live in `digests/`, which Hugo does not publish. Call it a digest, not a newsletter, and don't promise a cadence (weekly, monthly). To make an issue, follow the `digest` skill (`.claude/skills/digest/SKILL.md`). It asks which recent posts to include (each appears as it does on the website), writes the issue, and renders HTML for the user to paste into an HTML block in a Kit broadcast.
 
@@ -92,6 +92,7 @@ Use the `figure` shortcode for images with a caption, the `image` shortcode for 
 - `{{</* image src="file.gif" */>}}` - GIFs and SVGs pass through without processing
 - `{{</* figure src="file.jpg" caption="Markdown caption" */>}}` - Numbered figure, breaking out to the wide column; `link`, `alt`, `class`, and `width` (1x pixels) are optional
 - `{{</* sideimage src="file.jpg" alt="description" caption="Optional caption" */>}}` - Small image floated right, half in the text column and half in the gutter, with an unnumbered caption; `link` and `side="left"` are optional. Works in both blog posts and pages.
+- `{{</* video src="file.mp4" width="1280" height="720" caption="Markdown caption" */>}}` - MP4 from the page bundle, loaded lazily; give the video's pixel size so the page reserves its space. `autoplay=true` plays it muted on a loop, except for readers who prefer reduced motion
 
 Image `src` values are page-bundle filenames, or global assets with a leading slash (`/img/photo.jpeg`).
 

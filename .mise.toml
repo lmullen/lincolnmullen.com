@@ -7,7 +7,7 @@
 # the URL and checksum in mise.lock. After changing a version, run `mise lock`
 # (or `mise install`) and commit mise.lock. Since 0.170.0 there is no separate
 # "extended" edition of Hugo.
-hugo = "0.170.0"
+hugo = "0.173.2"
 # Dart Sass, which Hugo runs (as `sass` on the PATH) to compile assets/scss.
 # The Cloudflare build downloads it from mise.lock the same way as Hugo.
 "github:sass/dart-sass" = "1.108.2"

@@ -1,0 +1,4 @@
+# Cloudflare puts its managed content signals and crawler rules ahead of this file.
+
+Sitemap: https://lincolnmullen.com/sitemap.xml
+Sitemap: https://projects.lincolnmullen.com/sitemap.xml
